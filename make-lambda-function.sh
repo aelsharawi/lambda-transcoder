@@ -23,7 +23,7 @@ mkdir $CURR_DIR/ffmpeg_sources
 
 # install libx264
 cd $CURR_DIR/ffmpeg_sources
-git clone --depth 1 git://git.videolan.org/x264
+git clone --depth 1 https://code.videolan.org/videolan/x264.git || exit 1
 cd x264
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --bindir="$CURR_DIR/bin" --enable-static
 make
@@ -32,7 +32,7 @@ make distclean
 
 # install libfdk_aac
 cd $CURR_DIR/ffmpeg_sources
-git clone --depth 1 git://git.code.sf.net/p/opencore-amr/fdk-aac
+git clone --depth 1 https://git.code.sf.net/p/opencore-amr/fdk-aac || exit 1
 cd fdk-aac
 autoreconf -fiv
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --disable-shared
@@ -42,7 +42,7 @@ make distclean
 
 # install libmp3lame
 cd $CURR_DIR/ffmpeg_sources
-curl -L -O http://downloads.sourceforge.net/project/lame/lame/3.99/lame-3.99.5.tar.gz
+curl --fail --location --proto '=https' --proto-redir '=https' -O https://downloads.sourceforge.net/project/lame/lame/3.99/lame-3.99.5.tar.gz || exit 1
 tar xzvf lame-3.99.5.tar.gz
 cd lame-3.99.5
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --bindir="$CURR_DIR/bin" --disable-shared --enable-nasm
@@ -52,7 +52,7 @@ make distclean
 
 # install libopus
 cd $CURR_DIR/ffmpeg_sources
-git clone git://git.opus-codec.org/opus.git
+git clone https://github.com/xiph/opus.git || exit 1
 cd opus
 autoreconf -fiv
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --disable-shared
@@ -62,7 +62,7 @@ make distclean
 
 #install libogg
 cd $CURR_DIR/ffmpeg_sources
-curl -O http://downloads.xiph.org/releases/ogg/libogg-1.3.2.tar.gz
+curl --fail --location --proto '=https' --proto-redir '=https' -O https://downloads.xiph.org/releases/ogg/libogg-1.3.2.tar.gz || exit 1
 tar xzvf libogg-1.3.2.tar.gz
 cd libogg-1.3.2
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --disable-shared
@@ -72,7 +72,7 @@ make distclean
 
 # install libvorbis
 cd $CURR_DIR/ffmpeg_sources
-curl -O http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.4.tar.gz
+curl --fail --location --proto '=https' --proto-redir '=https' -O https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.4.tar.gz || exit 1
 tar xzvf libvorbis-1.3.4.tar.gz
 cd libvorbis-1.3.4
 ./configure --prefix="$CURR_DIR/ffmpeg_build" --with-ogg="$CURR_DIR/ffmpeg_build" --disable-shared
@@ -91,7 +91,7 @@ make clean
 
 # install ffmpeg
 cd $CURR_DIR/ffmpeg_sources
-git clone --depth 1 git://source.ffmpeg.org/ffmpeg
+git clone --depth 1 https://git.ffmpeg.org/ffmpeg.git || exit 1
 cd ffmpeg
 PKG_CONFIG_PATH="$CURR_DIR/ffmpeg_build/lib/pkgconfig" ./configure --enable-static --disable-shared --prefix="$CURR_DIR/ffmpeg_build" --extra-cflags="-I$CURR_DIR/ffmpeg_build/include" --extra-ldflags="-L$CURR_DIR/ffmpeg_build/lib" --bindir="$CURR_DIR/bin" --enable-gpl --enable-nonfree --enable-libfdk_aac --enable-libmp3lame --enable-libopus --enable-libvorbis --enable-libvpx --enable-libx264
 make
